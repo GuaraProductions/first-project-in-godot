@@ -1,17 +1,17 @@
 [gd_scene load_steps=4 format=2]
 
-[ext_resource path="res://resources/World/Bush.png" type="Texture" id=1]
-[ext_resource path="res://resources/Shadows/LargeShadow.png" type="Texture" id=2]
+[ext_resource path="res://resources/World/Bush.png" type="Texture2D" id=1]
+[ext_resource path="res://resources/Shadows/LargeShadow.png" type="Texture2D" id=2]
 
 [sub_resource type="RectangleShape2D" id=1]
 
 [node name="Bush" type="StaticBody2D"]
 
-[node name="Shadow" type="Sprite" parent="."]
+[node name="Shadow" type="Sprite2D" parent="."]
 scale = Vector2( 0.8, 0.6 )
 texture = ExtResource( 2 )
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2( 0, -8 )
 texture = ExtResource( 1 )
 

@@ -3,8 +3,8 @@ extends HTTPRequest
 # GameJolt Godot plugin by Ackens https://github.com/ackens/-godot-gj-api
 # GameJolt API index page http://gamejolt.com/api/doc/game
 
-export(String) var private_key
-export(String) var game_id
+@export var private_key: String
+@export var game_id: String
 var username_cache
 var token_cache
 var request_type
@@ -58,7 +58,7 @@ signal api_data_removed(success)
 signal api_data_got_keys(data)
 
 func _ready():
-	connect("request_completed", self, '_on_HTTPRequest_request_completed')
+	connect("request_completed", Callable(self, '_on_HTTPRequest_request_completed'))
 	pass
 	
 func auth_user(token, username):
@@ -177,14 +177,14 @@ func compose_url(type, args):
 	var empty_counter = 0
 	for i in PARAMETERS[types[0]]:
 		c += 1
-		if !str(args[c]).empty() and str(args[c]) != '0':
+		if !str(args[c]).is_empty() and str(args[c]) != '0':
 			empty_counter += 1
 			if empty_counter == 1:
 				var parameter = i.replace('*', '?')
-				final_url += parameter + str(args[c]).percent_encode()
+				final_url += parameter + str(args[c]).uri_encode()
 			else:
 				var parameter = i.replace('*', '&')
-				final_url += parameter + str(args[c]).percent_encode()
+				final_url += parameter + str(args[c]).uri_encode()
 	if empty_counter == 0:
 		final_url += '?format=json'
 	else:

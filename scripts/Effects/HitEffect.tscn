@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://scripts/Effects/Effect.gd" type="Script" id=1]
-[ext_resource path="res://resources/Effects/HitEffect.png" type="Texture" id=2]
+[ext_resource path="res://resources/Effects/HitEffect.png" type="Texture2D" id=2]
 [ext_resource path="res://resources/Music and Sounds/Hit.wav" type="AudioStream" id=3]
 
 [sub_resource type="AtlasTexture" id=1]
@@ -15,12 +15,12 @@ region = Rect2( 24, 0, 24, 24 )
 [sub_resource type="SpriteFrames" id=3]
 animations = [ {
 "frames": [ SubResource( 1 ), SubResource( 2 ) ],
-"loop": true,
+"loop": false,
 "name": "Animation",
 "speed": 10.0
 } ]
 
-[node name="HitEffect" type="AnimatedSprite"]
+[node name="HitEffect" type="AnimatedSprite2D"]
 frames = SubResource( 3 )
 animation = "Animation"
 offset = Vector2( 0, -8 )

@@ -1,11 +1,11 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 const PlayerHurtSound = preload("res://scripts/Misc/PlayerHurtSound.tscn")
 
-export var MAX_SPEED    = 80
-export var ACCELERATION = 500
-export var FRICTION     = 500
-export var ROLL_SPEED   = 125
+@export var MAX_SPEED    = 80
+@export var ACCELERATION = 500
+@export var FRICTION     = 500
+@export var ROLL_SPEED   = 125
 
 enum {
 	MOVE,
@@ -18,16 +18,16 @@ var roll_vector  = Vector2.DOWN
 var state = MOVE
 var stats = PlayerStats
 
-onready var animation            = $Animations
-onready var all_animations       = $AnimationTree 
-onready var animationState       = all_animations.get("parameters/playback")
-onready var swordHitbox          = $HitboxPivot/Sword
-onready var hurtbox              = $Hurtbox
-onready var blinkAnimationPlayer = $HitEffectAnimation
+@onready var animation            = $Animations
+@onready var all_animations       = $AnimationTree 
+@onready var animationState       = all_animations.get("parameters/playback")
+@onready var swordHitbox          = $HitboxPivot/Sword
+@onready var hurtbox              = $Hurtbox
+@onready var blinkAnimationPlayer = $HitEffectAnimation
 
 func _ready():
 	randomize()
-	stats.connect("no_health",self,"queue_free")
+	stats.connect("no_health", Callable(self, "queue_free"))
 	all_animations.active = true
 	swordHitbox.knockback_vector = roll_vector
 
@@ -78,7 +78,6 @@ func roll_state(_delta):
 	move()
 		
 func attack_state(_delta):
-	#print('atacando')
 	speed_vector = Vector2.ZERO
 	animationState.travel("Attack")
 	
@@ -90,13 +89,15 @@ func attack_end():
 	state = MOVE
 	
 func move():
-	speed_vector = move_and_slide(speed_vector)
+	set_velocity(speed_vector)
+	move_and_slide()
+	speed_vector = velocity
 	
 func _on_Hurtbox_area_entered(area):
 	stats.health -= area.damage
 	hurtbox.start_invincibility(0.5)
 	hurtbox.create_hit_effect()
-	var playerHurtSounds = PlayerHurtSound.instance()
+	var playerHurtSounds = PlayerHurtSound.instantiate()
 	get_tree().current_scene.add_child(playerHurtSounds)
 
 func _on_Hurtbox_invincibility_started():

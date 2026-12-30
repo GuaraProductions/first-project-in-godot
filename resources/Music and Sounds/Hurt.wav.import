@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Hurt.wav-65244c37f59f919a8eec01306cb52e7b.sample"
+type="AudioStreamWAV"
+uid="uid://c8j7m2f3o75dv"
+path="res://.godot/imported/Hurt.wav-65244c37f59f919a8eec01306cb52e7b.sample"
 
 [deps]
 
 source_file="res://resources/Music and Sounds/Hurt.wav"
-dest_files=[ "res://.import/Hurt.wav-65244c37f59f919a8eec01306cb52e7b.sample" ]
+dest_files=["res://.godot/imported/Hurt.wav-65244c37f59f919a8eec01306cb52e7b.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

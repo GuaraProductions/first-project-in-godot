@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=2]
 
-[ext_resource path="res://resources/Effects/EnemyDeathEffect.png" type="Texture" id=1]
+[ext_resource path="res://resources/Effects/EnemyDeathEffect.png" type="Texture2D" id=1]
 [ext_resource path="res://scripts/Effects/Effect.gd" type="Script" id=2]
 [ext_resource path="res://resources/Music and Sounds/EnemyDie.wav" type="AudioStream" id=3]
 
@@ -47,12 +47,12 @@ region = Rect2( 288, 0, 32, 32 )
 [sub_resource type="SpriteFrames" id=11]
 animations = [ {
 "frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ), SubResource( 7 ), SubResource( 8 ), SubResource( 9 ), SubResource( 10 ) ],
-"loop": true,
+"loop": false,
 "name": "Animation",
 "speed": 15.0
 } ]
 
-[node name="EnemyDeathEffect" type="AnimatedSprite"]
+[node name="EnemyDeathEffect" type="AnimatedSprite2D"]
 frames = SubResource( 11 )
 animation = "Animation"
 frame = 3

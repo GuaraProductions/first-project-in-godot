@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Menu Select.wav-2a22ff8696a3d6aa278e305fc2f01460.sample"
+type="AudioStreamWAV"
+uid="uid://c8a8heytn8u76"
+path="res://.godot/imported/Menu Select.wav-2a22ff8696a3d6aa278e305fc2f01460.sample"
 
 [deps]
 
 source_file="res://resources/Music and Sounds/Menu Select.wav"
-dest_files=[ "res://.import/Menu Select.wav-2a22ff8696a3d6aa278e305fc2f01460.sample" ]
+dest_files=["res://.godot/imported/Menu Select.wav-2a22ff8696a3d6aa278e305fc2f01460.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

@@ -1,11 +1,11 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 const EnemyDeathEffect = preload("res://scripts/Effects/EnemyDeathEffect.tscn")
 
-export var ACCELERATION = 150
-export var MAX_SPEED    = 50
-export var FRICTION     = 200
-export var WANDER_RANGE = 4
+@export var ACCELERATION = 150
+@export var MAX_SPEED    = 50
+@export var FRICTION     = 200
+@export var WANDER_RANGE = 4
 
 enum {
 	IDLE,
@@ -13,24 +13,27 @@ enum {
 	CHASE
 }
 
-var velocity  = Vector2.ZERO
 var knockback = Vector2.ZERO
 
 var state = IDLE
 
-onready var sprite        = $BatSprite
-onready var stats         = $Stats
-onready var playerSeeker  = $PlayerDetection
-onready var hurtbox       = $Hurtbox
-onready var softCollision = $SoftCollision
-onready var wanderControl = $WanderController
-onready var hitAnimation  = $HitEffectAnimation
+@onready var sprite        = $BatSprite
+@onready var stats         = $Stats
+@onready var playerSeeker  = $PlayerDetection
+@onready var hurtbox       = $Hurtbox
+@onready var softCollision = $SoftCollision
+@onready var wanderControl = $WanderController
+@onready var hitAnimation  = $HitEffectAnimation
 
 func _ready(): state = pick_random_state([IDLE,WANDER])
 
 func _physics_process(delta):
+	var saved_velocity = velocity
 	knockback = knockback.move_toward(Vector2.ZERO, FRICTION * delta)
-	knockback = move_and_slide(knockback)
+	velocity = knockback
+	move_and_slide()
+	knockback = velocity
+	velocity = saved_velocity
 	
 	match state:
 		
@@ -63,7 +66,7 @@ func _physics_process(delta):
 	if softCollision.is_colliding():
 		velocity += softCollision.get_push_vector() * delta * 400
 		
-	velocity = move_and_slide(velocity)
+	move_and_slide()
 			
 func accelerate_towards_point(point, delta):
 	var direction = global_position.direction_to(point)
@@ -76,7 +79,7 @@ func seek_player():
 		
 func update_wander():
 	state = pick_random_state([IDLE, WANDER])
-	wanderControl.start_wander_timer(rand_range(1, 3))
+	wanderControl.start_wander_timer(randf_range(1, 3))
 
 func pick_random_state(state_list):
 	state_list.shuffle()
@@ -90,7 +93,7 @@ func _on_Hurtbox_area_entered(area):
 
 func _on_Stats_no_health():
 	queue_free()
-	var enemyDeathEffect = EnemyDeathEffect.instance()
+	var enemyDeathEffect = EnemyDeathEffect.instantiate()
 	get_parent().add_child(enemyDeathEffect)
 	enemyDeathEffect.global_position = global_position
 

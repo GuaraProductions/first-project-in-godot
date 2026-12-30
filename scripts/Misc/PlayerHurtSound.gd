@@ -1,4 +1,4 @@
 extends AudioStreamPlayer
 
 func _ready():
-	connect("finished", self, "queue_free")
+	connect("finished", Callable(self, "queue_free"))
